@@ -1,89 +1,29 @@
 import { useEffect, useRef, useState, useCallback } from "react";
-import { useLocation } from "wouter";
 import SEO from "@/components/SEO";
+import HeroHeadline from "@/components/HeroHeadline";
+import VentureSpotlight from "@/components/VentureSpotlight";
 
 type TextSet = { title: string; sub: string; badge: string };
-
-type SegNode = { html: string };
-type SegLine = SegNode[];
-type ParsedTitle = SegLine[];
-
-function parseTitle(html: string): ParsedTitle {
-  const lines = html.split(/<br\s*\/?>/i);
-  return lines.map((line) => {
-    const out: SegLine = [];
-    const re = /(<span[^>]*>.*?<\/span>)/gi;
-    let lastIndex = 0;
-    let m: RegExpExecArray | null;
-    while ((m = re.exec(line)) !== null) {
-      if (m.index > lastIndex) {
-        const text = line.slice(lastIndex, m.index);
-        if (text) out.push({ html: text });
-      }
-      out.push({ html: m[0] });
-      lastIndex = m.index + m[0].length;
-    }
-    if (lastIndex < line.length) {
-      const text = line.slice(lastIndex);
-      if (text) out.push({ html: text });
-    }
-    return out;
-  });
-}
 
 const TEXT_SETS: TextSet[] = [
   {
     badge: "Full-Service Creative & Digital Agency",
-    title: 'Full-Service<br><span style="color:#7B2FBE">Digital&nbsp;</span>Marketing<br>& Creative Agency',
+    title: 'Gen Z taste<br>with&nbsp;<span style="color:#7B2FBE">millennial</span><br>experience.',
     sub: "We build, scale, and transform ambitious brands globally from Goregaon, Mumbai.",
   },
   {
     badge: "100+ Brands Scaled Across 15+ Industries",
-    title: 'Brands That<br><span style="color:#9D4EDD">Command&nbsp;</span>Attention<br><span style="color:#1a1418">& Drive Growth</span>',
+    title: 'Your brand is<br>in&nbsp;<span style="color:#9D4EDD">right hands,</span><br><span style="color:#1a1418">Diva!</span>',
     sub: "Data-backed performance marketing, viral creative storytelling, and verified business outcomes.",
   },
   {
     badge: "Technology, Design & Production",
-    title: 'Engineered for<br><span style="color:#7B2FBE">Scale,&nbsp;</span>Tech<br>& Cultural Impact',
+    title: 'You manage<br>business, we will<br>manage&nbsp;<span style="color:#7B2FBE">Socials!</span>',
     sub: "From performance campaigns and SEO to custom web/mobile engineering and 3D visual production.",
   },
 ];
 
-const heroStyles = `
-@keyframes heroSegIn {
-  from { opacity: 0; transform: translateY(14px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-@keyframes heroLineIn {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-@keyframes heroSubIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to   { opacity: 0.95; transform: translateY(0); }
-}
-.hero-title__line {
-  display: block;
-  opacity: 0;
-  animation: heroLineIn 700ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
-}
-.hero-title__seg {
-  display: inline-block;
-  opacity: 0;
-  transform: translateY(14px);
-  animation: heroSegIn 700ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
-  will-change: opacity, transform;
-}
-.hero-subtitle-anim {
-  opacity: 0;
-  transform: translateY(10px);
-  animation: heroSubIn 700ms cubic-bezier(0.4, 0, 0.2, 1) 120ms forwards;
-  will-change: opacity, transform;
-}
-`;
-
 export default function Home() {
-  const [, navigate] = useLocation();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const stateRef = useRef(0);
   const targetRef = useRef(0);
@@ -269,7 +209,6 @@ gl_FragColor=vec4(color,1.0);
         description="Belvo is a premium digital marketing and creative agency in Goregaon, Mumbai. We build, scale, and transform brands through performance marketing, SEO, web development, and 3D visual production."
         path="/"
       />
-      <style>{heroStyles}</style>
 
       {/* ── 1. HERO SECTION ── */}
       <section
@@ -312,85 +251,30 @@ gl_FragColor=vec4(color,1.0);
 
         {/* Hero Content */}
         <div
+          className="relative z-10 mx-auto flex w-full max-w-[1400px] flex-1 items-center"
           style={{
-            position: "relative",
-            zIndex: 10,
-            width: "100%",
-            maxWidth: "1400px",
-            margin: "0 auto",
-            padding: "clamp(5rem, 10vw, 8rem) clamp(1.25rem, 5vw, 4rem) 2rem",
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "center",
-            flex: 1,
+            padding: "clamp(5.25rem, 8vw, 7rem) clamp(1.25rem, 5vw, 4rem) 1.25rem",
           }}
         >
-          {/* Animated Headline */}
-          <h1
-            key={`title-${index}`}
-            className="hero-title"
-            style={{
-              fontSize: "clamp(2.75rem, 7.5vw, 6.5rem)",
-              fontWeight: 900,
-              letterSpacing: "-0.04em",
-              lineHeight: 0.95,
-              fontFamily: "'Inter', sans-serif",
-              color: "#161014",
-              marginBottom: "1.5rem",
-              maxWidth: "1000px",
-            }}
-          >
-            {parseTitle(TEXT_SETS[index].title).map((line, lineIdx) => (
-              <div
-                key={lineIdx}
-                className="hero-title__line"
-                style={{ animationDelay: `${lineIdx * 90}ms` }}
-              >
-                {line.map((seg, segIdx) => (
-                  <span
-                    key={segIdx}
-                    className="hero-title__seg"
-                    style={{ animationDelay: `${lineIdx * 90 + segIdx * 70}ms` }}
-                    dangerouslySetInnerHTML={{ __html: seg.html }}
-                  />
-                ))}
-              </div>
-            ))}
-          </h1>
-
-          {/* Subtitle */}
-          <p
-            key={`sub-${index}`}
-            className="hero-subtitle-anim"
-            style={{
-              fontSize: "clamp(1rem, 1.5vw, 1.25rem)",
-              fontWeight: 400,
-              color: "#2a2228",
-              lineHeight: 1.6,
-              maxWidth: "680px",
-              marginBottom: "2.5rem",
-            }}
-          >
-            {TEXT_SETS[index].sub}
-          </p>
-
+          <div className="flex w-full max-w-[1040px] flex-col items-start gap-6 sm:gap-7">
+            <VentureSpotlight />
+            <HeroHeadline
+              slideIndex={index}
+              title={TEXT_SETS[index].title}
+              subtitle={TEXT_SETS[index].sub}
+            />
+          </div>
         </div>
 
         {/* Bottom Hero Bar: Slide Indicators */}
         <div
+          className="relative z-10 mx-auto flex w-full max-w-[1400px] items-center justify-center"
           style={{
-            position: "relative",
-            zIndex: 10,
-            width: "100%",
-            maxWidth: "1400px",
-            margin: "0 auto",
-            padding: "1.5rem clamp(1.25rem, 5vw, 4rem)",
-            display: "flex",
-            alignItems: "center",
+            padding: "1.25rem clamp(1.25rem, 5vw, 4rem) 1.75rem",
           }}
         >
           {/* Slide navigation pills */}
-          <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+          <div className="flex items-center gap-2 rounded-full bg-white/35 px-3 py-2 backdrop-blur-md">
             {TEXT_SETS.map((_, i) => (
               <button
                 key={i}
@@ -399,10 +283,10 @@ gl_FragColor=vec4(color,1.0);
                   width: index === i ? "32px" : "10px",
                   height: "8px",
                   borderRadius: "4px",
-                  background: index === i ? "#7B2FBE" : "rgba(0,0,0,0.2)",
+                  background: index === i ? "#7B2FBE" : "rgba(22,16,20,0.22)",
                   border: "none",
                   cursor: "pointer",
-                  transition: "all 0.3s ease",
+                  transition: "all 0.35s cubic-bezier(0.16, 1, 0.3, 1)",
                 }}
                 aria-label={`Slide ${i + 1}`}
               />
