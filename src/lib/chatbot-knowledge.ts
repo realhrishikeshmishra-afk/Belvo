@@ -183,11 +183,11 @@ export const INTENTS: Intent[] = [
   },
   {
     keywords: ["events", "webinar", "workshop", "meetup", "upcoming events"],
-    answer: { text: "Our upcoming events: 1. React Free Webinar (Online, Tomorrow) — modern React fundamentals, hooks, state management. 2. Flutter Workshop (Online, Next Sunday) — build cross-platform mobile apps. 3. Founders Meet-up (Offline, 15 July) — network with startup founders and entrepreneurs. Register at /event-register/1, /event-register/2, or /event-register/3. Contact: +91 89284 66820." },
+    answer: { text: "Our upcoming events: 1. React Free Webinar (Online, 15 Feb) — modern React fundamentals, hooks, state management. 2. Flutter Workshop (Online, 28 Feb) — build cross-platform mobile apps. 3. Founders Meet-up (Offline, 15 March) — network with startup founders and entrepreneurs. Register at /event-register/1, /event-register/2, or /event-register/3. Contact: +91 89284 66820." },
   },
   {
     keywords: ["react webinar", "flutter workshop", "founders meetup"],
-    answer: { text: "Our events include a React Free Webinar (online, tomorrow covering modern React), Flutter Workshop (online, next Sunday), and Founders Meet-up (offline, 15 July). Register at /event-register/1, 2, or 3!" },
+    answer: { text: "Our events include a React Free Webinar (online, 15 Feb covering modern React), Flutter Workshop (online, 28 Feb), and Founders Meet-up (offline, 15 March). Register at /event-register/1, 2, or 3!" },
   },
   {
     keywords: ["location", "office", "address", "goregaon", "mumbai"],

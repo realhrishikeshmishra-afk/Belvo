@@ -4,7 +4,7 @@ export const EVENTS = [
     title: "React Free Webinar",
     category: "Free Webinar",
     mode: "Online" as const,
-    date: "Tomorrow",
+    date: "15 Feb",
     description:
       "Join our free React webinar where we'll cover modern React fundamentals, reusable components, hooks, state management, and best practices for building scalable applications.",
     accentColor: "#395886",
@@ -16,7 +16,7 @@ export const EVENTS = [
     title: "Flutter Workshop",
     category: "Workshop",
     mode: "Online" as const,
-    date: "Next Sunday",
+    date: "28 Feb",
     description:
       "Learn Flutter from scratch and build beautiful cross-platform mobile applications through practical live sessions.",
     accentColor: "#395886",
@@ -28,7 +28,7 @@ export const EVENTS = [
     title: "Founders Meet-up",
     category: "Networking Event",
     mode: "Offline" as const,
-    date: "15 July",
+    date: "15 March",
     description:
       "Meet startup founders, entrepreneurs, developers, and innovators to network, exchange ideas, and build meaningful connections.",
     accentColor: "#395886",
