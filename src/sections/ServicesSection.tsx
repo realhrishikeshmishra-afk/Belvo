@@ -80,7 +80,7 @@ function FeatureTextCard({
         pointerEvents,
       }}
     >
-      <div style={{ marginBottom: 16 }}>
+      <div style={{ marginBottom: 16, display: "flex", flexWrap: "wrap", alignItems: "center", gap: 10 }}>
         <span
           style={{
             display: "inline-flex",
@@ -100,13 +100,31 @@ function FeatureTextCard({
         >
           {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
         </span>
+        <span
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            padding: "6px 12px",
+            borderRadius: 999,
+            background: isIvory ? "rgba(123,47,190,0.08)" : "rgba(199,148,255,0.12)",
+            border: "1px solid rgba(199,148,255,0.28)",
+            color: "#c794ff",
+            fontFamily: "'Inter', sans-serif",
+            fontWeight: 600,
+            fontSize: "0.7rem",
+            letterSpacing: "0.12em",
+            textTransform: "uppercase",
+          }}
+        >
+          {service.pillar}
+        </span>
       </div>
 
       <h3
         style={{
           fontFamily: "'Inter', sans-serif",
-          fontSize: "clamp(2rem, 3.8vw, 4rem)",
-          lineHeight: 1.06,
+          fontSize: "clamp(1.9rem, 3.3vw, 3.45rem)",
+          lineHeight: 1.08,
           margin: 0,
           color: "var(--belvo-text-1)",
           fontWeight: 900,
@@ -448,12 +466,12 @@ export default function ServicesSection({ id, onServiceClick }: Props) {
       </div>
 
       {isDesktop && !prefersReducedMotion ? (
-        /* Pinned Scroll Track Container (Height = (Total + 1) * 50vh for faster scrolling) */
+        /* Pinned Scroll Track Container (36vh per slide keeps 22 verticals snappy) */
         <div
           ref={containerRef}
           style={{
             position: "relative",
-            height: `${(total + 1) * 50}vh`,
+            height: `${(total + 1) * 36}vh`,
           }}
         >
           {/* Sticky Viewport Container */}
@@ -510,7 +528,7 @@ export default function ServicesSection({ id, onServiceClick }: Props) {
               <div
                 style={{
                   position: "relative",
-                  height: 480,
+                  height: 520,
                   width: "100%",
                 }}
               >
@@ -645,12 +663,13 @@ export default function ServicesSection({ id, onServiceClick }: Props) {
                     color: ACCENT,
                     fontFamily: "'Inter', sans-serif",
                     fontWeight: 700,
-                    letterSpacing: "0.2em",
-                    fontSize: "0.78rem",
+                    letterSpacing: "0.18em",
+                    fontSize: "0.76rem",
+                    textTransform: "uppercase",
                     marginBottom: 12,
                   }}
                 >
-                  {String(index + 1).padStart(2, "0")}
+                  {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")} &middot; {service.pillar}
                 </span>
 
                 <h3

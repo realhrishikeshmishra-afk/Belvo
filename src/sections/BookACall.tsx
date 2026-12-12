@@ -1,8 +1,8 @@
 import { useForm } from "react-hook-form";
 import { motion, useInView, useMotionValue, useSpring } from "framer-motion";
 import { useRef, useCallback } from "react";
-import { ArrowUpRight, Sparkles } from "lucide-react";
-import { saveSubmission } from "@/lib/contact";
+import { ArrowUpRight, MessageCircle, Phone } from "lucide-react";
+import { WHATSAPP_DISPLAY_NUMBER, WHATSAPP_TEL_HREF, buildServiceWhatsAppUrl, saveSubmission } from "@/lib/contact";
 
 type FormData = {
   fullName: string;
@@ -232,6 +232,63 @@ export default function BookACall() {
           >
             Tell us about your project and we'll get back to you within 24 hours.
           </motion.p>
+
+          <div
+            style={{
+              marginTop: "20px",
+              display: "flex",
+              flexWrap: "wrap",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "12px",
+            }}
+          >
+            <a
+              href={WHATSAPP_TEL_HREF}
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "8px",
+                padding: "10px 18px",
+                borderRadius: "10px",
+                background: "rgba(255, 255, 255, 0.04)",
+                border: "1px solid var(--belvo-border-card)",
+                color: "var(--belvo-text-1)",
+                fontFamily: "'Inter', sans-serif",
+                fontSize: "0.84rem",
+                fontWeight: 600,
+                textDecoration: "none",
+              }}
+            >
+              <Phone size={14} color="#c794ff" />
+              {WHATSAPP_DISPLAY_NUMBER}
+            </a>
+            <a
+              href={buildServiceWhatsAppUrl(
+                "Belvo Digital Project Enquiry",
+                "I'd like to discuss a new project, goals, and timeline."
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "8px",
+                padding: "10px 18px",
+                borderRadius: "10px",
+                background: "rgba(123, 47, 190, 0.16)",
+                border: "1px solid rgba(199, 148, 255, 0.35)",
+                color: "#c794ff",
+                fontFamily: "'Inter', sans-serif",
+                fontSize: "0.84rem",
+                fontWeight: 600,
+                textDecoration: "none",
+              }}
+            >
+              <MessageCircle size={14} />
+              Enquire on WhatsApp <ArrowUpRight size={14} />
+            </a>
+          </div>
         </motion.div>
 
         {/* Form card */}

@@ -1,8 +1,9 @@
 import SEO from "@/components/SEO";
 import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
-import { ArrowUpRight, Sparkles, CheckCircle2, TrendingUp, Layers, Globe, Code, ArrowRight } from "lucide-react";
+import { ArrowUpRight, Sparkles, CheckCircle2, TrendingUp, Layers, Globe, Code, ArrowRight, MessageCircle, Phone } from "lucide-react";
 import { smoothScrollToElement } from "@/lib/smoothScroll";
+import { WHATSAPP_DISPLAY_NUMBER, WHATSAPP_TEL_HREF, buildServiceWhatsAppUrl } from "@/lib/contact";
 import ServiceDialog from "@/components/ServiceDialog";
 import { SERVICE_PACKAGES, SERVICE_PILLARS, type ServiceItem } from "@/content/services";
 import Footer from "@/sections/Footer";
@@ -10,6 +11,7 @@ import BookACall from "@/sections/BookACall";
 import Testimonials from "@/sections/Testimonials";
 import { useTheme } from "@/contexts/ThemeContext";
 import ServicesSection from "@/sections/ServicesSection";
+import ServicesCatalogue from "@/sections/ServicesCatalogue";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
@@ -47,8 +49,8 @@ export default function Services() {
   return (
     <>
       <SEO
-        title="Services — Performance Marketing, Creative Studio & Web Engineering | Belvo"
-        description="Explore Belvo's 15 specialized digital agency services across Growth Marketing, Creative Production, Brand PR, and Web Engineering. Engineered to scale category leaders."
+        title="Services — Belvo Digital Complete Creative & Digital Marketing Catalogue"
+        description="Explore Belvo Digital's complete 20-category creative and digital marketing catalogue across Social Media, GBP, Branding, Video, Photography, Paid Ads, SEO/GEO/AEO, E-commerce, PR, Events & Custom Engineering."
         path="/services"
       />
 
@@ -95,7 +97,7 @@ export default function Services() {
               }}
             >
               <Sparkles size={13} />
-              Full-Spectrum Agency Capabilities
+              Belvo Digital &bull; Complete Agency Capabilities
             </span>
           </motion.div>
 
@@ -138,12 +140,12 @@ export default function Services() {
               maxWidth: "680px",
             }}
           >
-            We unify 15 specialized capabilities across 4 core agency pillars — combining ruthless data-driven performance with world-class 3D visuals, brand positioning, and custom software engineering.
+            We unify 20 specialized creative and digital marketing categories across 4 core agency pillars — combining data-driven performance with world-class production, brand positioning, and custom engineering.
           </motion.p>
 
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.5 }} style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "14px" }}>
             <button
-              onClick={() => smoothScrollToElement("services-grid")}
+              onClick={() => smoothScrollToElement("services-catalogue")}
               data-testid="button-explore-services"
               style={{
                 display: "inline-flex",
@@ -166,7 +168,32 @@ export default function Services() {
               onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-2px)"; }}
               onMouseLeave={e => { e.currentTarget.style.transform = "translateY(0)"; }}
             >
-              Explore 15 Services <ArrowUpRight size={15} strokeWidth={2.5} />
+              Browse 20-Category Catalogue <ArrowUpRight size={15} strokeWidth={2.5} />
+            </button>
+
+            <button
+              onClick={() => smoothScrollToElement("services-grid")}
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "8px",
+                padding: "14px 26px",
+                background: "rgba(255, 255, 255, 0.05)",
+                border: "1px solid rgba(255, 255, 255, 0.15)",
+                borderRadius: "10px",
+                color: "var(--belvo-text-1)",
+                fontFamily: "'Inter', sans-serif",
+                fontWeight: 600,
+                fontSize: "0.85rem",
+                letterSpacing: "0.08em",
+                textTransform: "uppercase",
+                cursor: "pointer",
+                transition: "background 0.2s",
+              }}
+              onMouseEnter={e => { e.currentTarget.style.background = "rgba(255, 255, 255, 0.1)"; }}
+              onMouseLeave={e => { e.currentTarget.style.background = "rgba(255, 255, 255, 0.05)"; }}
+            >
+              Interactive Showcase
             </button>
 
             <button
@@ -237,6 +264,9 @@ export default function Services() {
 
       {/* ── SERVICES GRID / STICKY SCROLL SECTION ─────────────────── */}
       <ServicesSection id="services-grid" onServiceClick={setSelectedService} />
+
+      {/* ── BELVO DIGITAL COMPLETE 20-CATEGORY CATALOGUE ──────────── */}
+      <ServicesCatalogue id="services-catalogue" />
 
       {/* ── SERVICE PACKAGES & ENGAGEMENT MODELS (Brief Item 03) ──── */}
       <section
@@ -368,8 +398,10 @@ export default function Services() {
                   <div style={{ fontSize: "0.76rem", color: "rgba(255, 255, 255, 0.5)", marginBottom: "16px" }}>
                     <strong style={{ color: "#ffffff" }}>Timeline:</strong> {pkg.timeline}
                   </div>
-                  <button
-                    onClick={() => smoothScrollToElement("book-call")}
+                  <a
+                    href={buildServiceWhatsAppUrl(pkg.name, pkg.summary, pkg.deliverables)}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     style={{
                       width: "100%",
                       padding: "12px",
@@ -379,7 +411,7 @@ export default function Services() {
                       color: "#ffffff",
                       fontSize: "0.82rem",
                       fontWeight: 600,
-                      cursor: "pointer",
+                      textDecoration: "none",
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
@@ -389,8 +421,9 @@ export default function Services() {
                     onMouseEnter={e => { e.currentTarget.style.opacity = "0.9"; }}
                     onMouseLeave={e => { e.currentTarget.style.opacity = "1"; }}
                   >
-                    Request Scope & Proposal <ArrowRight size={14} />
-                  </button>
+                    <MessageCircle size={14} />
+                    Enquire on WhatsApp <ArrowRight size={14} />
+                  </a>
                 </div>
               </motion.div>
             ))}
@@ -428,35 +461,86 @@ export default function Services() {
           <h2 style={{ fontFamily: "'Inter', sans-serif", fontWeight: 900, fontSize: "clamp(1.8rem, 3.5vw, 2.8rem)", lineHeight: 1.15, color: "#ffffff", margin: "0 0 14px" }}>
             Ready to Accelerate Your <span style={{ color: "#c794ff" }}>Brand?</span>
           </h2>
-          <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.95rem", lineHeight: 1.75, color: "rgba(255, 255, 255, 0.7)", margin: "0 auto 32px", maxWidth: "520px" }}>
-            Schedule an exploratory strategy consultation with our agency leads in Goregaon, Mumbai. We will map a customized roadmap tailored to your specific business objectives.
+          <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.95rem", lineHeight: 1.75, color: "rgba(255, 255, 255, 0.7)", margin: "0 auto 28px", maxWidth: "520px" }}>
+            Schedule an exploratory strategy consultation with our agency leads in Goregaon, Mumbai — or reach us directly on <strong style={{ color: "#ffffff" }}>{WHATSAPP_DISPLAY_NUMBER}</strong>.
           </p>
-          <button
-            onClick={() => smoothScrollToElement("book-call")}
-            data-testid="button-services-cta"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "10px",
-              padding: "14px 40px",
-              background: "linear-gradient(135deg, #7B2FBE, #a855f7)",
-              border: "none",
-              borderRadius: "10px",
-              color: "#ffffff",
-              fontFamily: "'Inter', sans-serif",
-              fontWeight: 600,
-              fontSize: "0.85rem",
-              letterSpacing: "0.12em",
-              textTransform: "uppercase",
-              cursor: "pointer",
-              boxShadow: "0 8px 32px rgba(123, 47, 190, 0.45)",
-              transition: "transform 0.2s",
-            }}
-            onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-2px)"; }}
-            onMouseLeave={e => { e.currentTarget.style.transform = "translateY(0)"; }}
-          >
-            Book a Strategy Call <ArrowUpRight size={15} strokeWidth={2.5} />
-          </button>
+          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "center", gap: "14px" }}>
+            <a
+              href={buildServiceWhatsAppUrl(
+                "Belvo Digital Strategy Consultation",
+                "I would like to schedule a strategy consultation and discuss a customized roadmap for my brand."
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="button-services-cta"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "10px",
+                padding: "14px 34px",
+                background: "linear-gradient(135deg, #7B2FBE, #a855f7)",
+                border: "none",
+                borderRadius: "10px",
+                color: "#ffffff",
+                fontFamily: "'Inter', sans-serif",
+                fontWeight: 600,
+                fontSize: "0.85rem",
+                letterSpacing: "0.1em",
+                textTransform: "uppercase",
+                textDecoration: "none",
+                boxShadow: "0 8px 32px rgba(123, 47, 190, 0.45)",
+                transition: "transform 0.2s",
+              }}
+              onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-2px)"; }}
+              onMouseLeave={e => { e.currentTarget.style.transform = "translateY(0)"; }}
+            >
+              <MessageCircle size={15} />
+              Enquire on WhatsApp <ArrowUpRight size={15} strokeWidth={2.5} />
+            </a>
+
+            <a
+              href={WHATSAPP_TEL_HREF}
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "8px",
+                padding: "14px 24px",
+                background: "rgba(255, 255, 255, 0.06)",
+                border: "1px solid rgba(199, 148, 255, 0.3)",
+                borderRadius: "10px",
+                color: "#ffffff",
+                fontFamily: "'Inter', sans-serif",
+                fontWeight: 600,
+                fontSize: "0.85rem",
+                textDecoration: "none",
+              }}
+            >
+              <Phone size={15} color="#c794ff" />
+              {WHATSAPP_DISPLAY_NUMBER}
+            </a>
+
+            <button
+              onClick={() => smoothScrollToElement("book-a-call")}
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "8px",
+                padding: "14px 24px",
+                background: "transparent",
+                border: "1px solid rgba(255, 255, 255, 0.16)",
+                borderRadius: "10px",
+                color: "rgba(255, 255, 255, 0.85)",
+                fontFamily: "'Inter', sans-serif",
+                fontWeight: 600,
+                fontSize: "0.82rem",
+                letterSpacing: "0.08em",
+                textTransform: "uppercase",
+                cursor: "pointer",
+              }}
+            >
+              Fill Enquiry Form
+            </button>
+          </div>
         </motion.div>
       </section>
 

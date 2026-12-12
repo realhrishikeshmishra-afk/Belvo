@@ -8,8 +8,11 @@ type ContactTargets = {
   portfolioUrl: string;
 };
 
+export const WHATSAPP_DISPLAY_NUMBER = "+91 89284 66820";
+export const WHATSAPP_TEL_HREF = "tel:+918928466820";
+
 export const CONTACT_TARGETS: ContactTargets = {
-  founderWhatsappNumber: "",
+  founderWhatsappNumber: "+918928466820",
   instagramUrl: "https://www.instagram.com/belvo_official/",
   linkedinUrl: "https://www.linkedin.com/company/126133994/admin/dashboard/",
   whatsappCommunityUrl: "https://chat.whatsapp.com/EoicXUyjXfD9Zvy47ursid?s=sh&p=a&ilr=4",
@@ -83,6 +86,41 @@ export function openEmailDraft(subject: string, bodyLines: string[]) {
   }
 
   window.location.href = composeMailto(subject, bodyLines);
+}
+
+/**
+ * Builds a pre-filled WhatsApp chat URL targeting Belvo Digital's enquiry number.
+ */
+export function buildWhatsAppUrl(message: string) {
+  const phone = CONTACT_TARGETS.founderWhatsappNumber.replace(/[^\d]/g, "") || "918928466820";
+  return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+}
+
+/**
+ * Builds a contextual pre-filled WhatsApp enquiry URL summarizing a catalogue
+ * category, service vertical, or package so visitors land directly in WhatsApp
+ * with a tailored message.
+ */
+export function buildServiceWhatsAppUrl(
+  topic: string,
+  summary?: string,
+  highlights?: string[]
+) {
+  const lines = [
+    `Hi Belvo Digital! I would like to enquire about ${topic}.`,
+  ];
+
+  if (summary) {
+    lines.push(`Overview: ${summary}`);
+  }
+
+  if (highlights && highlights.length > 0) {
+    lines.push(`Areas of interest: ${highlights.slice(0, 3).join(", ")}.`);
+  }
+
+  lines.push("Please share more details, timelines, and pricing.");
+
+  return buildWhatsAppUrl(lines.join("\n"));
 }
 
 export function openFounderWhatsAppDraft(message: string) {
